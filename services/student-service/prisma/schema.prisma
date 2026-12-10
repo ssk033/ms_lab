@@ -1,0 +1,61 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id       String    @id
+  code     String    @unique
+  name     String
+  students Student[]
+
+  @@map("departments")
+}
+
+model Student {
+  id            String       @id
+  userId        String       @unique @map("user_id")
+  usn           String       @unique
+  firstName     String       @map("first_name")
+  lastName      String       @map("last_name")
+  email         String       @unique
+  phone         String?
+  departmentId  String       @map("department_id")
+  department    Department   @relation(fields: [departmentId], references: [id])
+  semester      Int
+  section       String
+  batch         String
+  cgpa          Float
+  admissionYear Int          @map("admission_year")
+  dateOfBirth   DateTime?    @map("date_of_birth") @db.Date
+  address       String?
+  status        String       @default("ACTIVE")
+  enrollments   Enrollment[]
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+
+  @@index([departmentId])
+  @@map("students")
+}
+
+model Enrollment {
+  id           String  @id @default(cuid())
+  studentId    String  @map("student_id")
+  student      Student @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  courseId     String  @map("course_id")
+  courseCode   String  @map("course_code")
+  courseName   String  @map("course_name")
+  credits      Int
+  semester     Int
+  academicYear String  @map("academic_year")
+  facultyName  String? @map("faculty_name")
+
+  @@unique([studentId, courseId])
+  @@index([courseId])
+  @@map("enrollments")
+}

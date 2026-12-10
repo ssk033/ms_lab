@@ -1,0 +1,90 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id          String             @id
+  code        String             @unique
+  name        String
+  credits     Int
+  semester    Int
+  department  String
+  description String?
+  subjects    Subject[]
+  assignments CourseAssignment[]
+  timetable   TimetableEntry[]
+  enrollments CourseEnrollment[]
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+
+  @@map("courses")
+}
+
+model Subject {
+  id       String @id
+  courseId String @map("course_id")
+  course   Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  code     String
+  name     String
+  credits  Int
+
+  @@map("subjects")
+}
+
+model CourseAssignment {
+  id           String @id @default(cuid())
+  courseId     String @map("course_id")
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  subjectId    String @map("subject_id")
+  facultyId    String @map("faculty_id")
+  facultyName  String @map("faculty_name")
+  section      String
+  academicYear String @map("academic_year")
+
+  @@unique([courseId, facultyId, section])
+  @@index([facultyId])
+  @@map("course_assignments")
+}
+
+model TimetableEntry {
+  id          String @id
+  courseId    String @map("course_id")
+  course      Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  subjectId   String @map("subject_id")
+  subjectName String @map("subject_name")
+  courseCode  String @map("course_code")
+  facultyId   String @map("faculty_id")
+  facultyName String @map("faculty_name")
+  dayOfWeek   String @map("day_of_week")
+  startTime   String @map("start_time")
+  endTime     String @map("end_time")
+  room        String
+  section     String
+  semester    Int
+
+  @@index([facultyId])
+  @@index([section, semester])
+  @@map("timetable")
+}
+
+model CourseEnrollment {
+  id           String @id @default(cuid())
+  courseId     String @map("course_id")
+  course       Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  studentId    String @map("student_id")
+  studentName  String @map("student_name")
+  usn          String
+  semester     Int
+  section      String
+  academicYear String @map("academic_year")
+
+  @@unique([courseId, studentId])
+  @@index([studentId])
+  @@map("course_enrollments")
+}

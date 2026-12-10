@@ -1,0 +1,377 @@
+name: campus360
+
+networks:
+  campus360:
+    name: campus360
+
+volumes:
+  user_db_data:
+  student_db_data:
+  attendance_db_data:
+  course_db_data:
+  fee_db_data:
+  notification_db_data:
+  complaint_db_data:
+  rabbitmq_data:
+
+services:
+  user-db:
+    image: postgres:16-alpine
+    container_name: campus360-user-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: user_db
+    volumes: [user_db_data:/var/lib/postgresql/data]
+    ports: ["54321:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d user_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  student-db:
+    image: postgres:16-alpine
+    container_name: campus360-student-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: student_db
+    volumes: [student_db_data:/var/lib/postgresql/data]
+    ports: ["54322:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d student_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  attendance-db:
+    image: postgres:16-alpine
+    container_name: campus360-attendance-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: attendance_db
+    volumes: [attendance_db_data:/var/lib/postgresql/data]
+    ports: ["54323:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d attendance_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  course-db:
+    image: postgres:16-alpine
+    container_name: campus360-course-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: course_db
+    volumes: [course_db_data:/var/lib/postgresql/data]
+    ports: ["54324:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d course_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  fee-db:
+    image: postgres:16-alpine
+    container_name: campus360-fee-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: fee_db
+    volumes: [fee_db_data:/var/lib/postgresql/data]
+    ports: ["54325:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d fee_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  notification-db:
+    image: postgres:16-alpine
+    container_name: campus360-notification-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: notification_db
+    volumes: [notification_db_data:/var/lib/postgresql/data]
+    ports: ["54326:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d notification_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  complaint-db:
+    image: postgres:16-alpine
+    container_name: campus360-complaint-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: campus360
+      POSTGRES_PASSWORD: campus360_db_pass
+      POSTGRES_DB: complaint_db
+    volumes: [complaint_db_data:/var/lib/postgresql/data]
+    ports: ["54327:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus360 -d complaint_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [campus360]
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: campus360-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: campus360
+      RABBITMQ_DEFAULT_PASS: campus360_mq_pass
+    volumes: [rabbitmq_data:/var/lib/rabbitmq]
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    networks: [campus360]
+
+  user-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/user-service
+    container_name: campus360-user-service
+    restart: unless-stopped
+    environment: &service-env
+      JWT_SECRET: campus360-demo-jwt-secret
+      INTERNAL_API_KEY: campus360-internal-demo-key
+      SEED_ON_START: "true"
+      PORT: "4001"
+      SERVICE_NAME: user-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@user-db:5432/user_db
+    depends_on:
+      user-db:
+        condition: service_healthy
+    ports: ["4001:4001"]
+    healthcheck: &http-health
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 50s
+    networks: [campus360]
+
+  student-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/student-service
+    container_name: campus360-student-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      PORT: "4002"
+      SERVICE_NAME: student-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@student-db:5432/student_db
+      ATTENDANCE_SERVICE_URL: http://attendance-service:4003
+      ATTENDANCE_TIMEOUT_MS: "3000"
+    depends_on:
+      student-db:
+        condition: service_healthy
+    ports: ["4002:4002"]
+    healthcheck:
+      <<: *http-health
+    networks: [campus360]
+
+  attendance-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/attendance-service
+    container_name: campus360-attendance-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      PORT: "4003"
+      SERVICE_NAME: attendance-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@attendance-db:5432/attendance_db
+    depends_on:
+      attendance-db:
+        condition: service_healthy
+    ports: ["4003:4003"]
+    healthcheck:
+      <<: *http-health
+    networks: [campus360]
+
+  course-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/course-service
+    container_name: campus360-course-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      PORT: "4004"
+      SERVICE_NAME: course-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@course-db:5432/course_db
+    depends_on:
+      course-db:
+        condition: service_healthy
+    ports: ["4004:4004"]
+    healthcheck:
+      <<: *http-health
+    networks: [campus360]
+
+  fee-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/fee-service
+    container_name: campus360-fee-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      PORT: "4005"
+      SERVICE_NAME: fee-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@fee-db:5432/fee_db
+      RABBITMQ_URL: amqp://campus360:campus360_mq_pass@rabbitmq:5672
+    depends_on:
+      fee-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports: ["4005:4005"]
+    healthcheck:
+      <<: *http-health
+    networks: [campus360]
+
+  notification-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/notification-service
+    container_name: campus360-notification-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      PORT: "4006"
+      SERVICE_NAME: notification-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@notification-db:5432/notification_db
+      RABBITMQ_URL: amqp://campus360:campus360_mq_pass@rabbitmq:5672
+    depends_on:
+      notification-db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    ports: ["4006:4006"]
+    healthcheck:
+      <<: *http-health
+    networks: [campus360]
+
+  complaint-service:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/service.Dockerfile
+      args:
+        SERVICE_PATH: services/complaint-service
+    container_name: campus360-complaint-service
+    restart: unless-stopped
+    environment:
+      <<: *service-env
+      PORT: "4007"
+      SERVICE_NAME: complaint-service
+      DATABASE_URL: postgresql://campus360:campus360_db_pass@complaint-db:5432/complaint_db
+    depends_on:
+      complaint-db:
+        condition: service_healthy
+    ports: ["4007:4007"]
+    healthcheck:
+      <<: *http-health
+    networks: [campus360]
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/gateway.Dockerfile
+    container_name: campus360-api-gateway
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      JWT_SECRET: campus360-demo-jwt-secret
+      INTERNAL_API_KEY: campus360-internal-demo-key
+      CORS_ORIGIN: http://localhost:3010
+      USER_SERVICE_URL: http://user-service:4001
+      STUDENT_SERVICE_URL: http://student-service:4002
+      ATTENDANCE_SERVICE_URL: http://attendance-service:4003
+      COURSE_SERVICE_URL: http://course-service:4004
+      FEE_SERVICE_URL: http://fee-service:4005
+      NOTIFICATION_SERVICE_URL: http://notification-service:4006
+      COMPLAINT_SERVICE_URL: http://complaint-service:4007
+      RABBITMQ_MANAGEMENT_URL: http://rabbitmq:15672
+      RABBITMQ_USER: campus360
+      RABBITMQ_PASSWORD: campus360_mq_pass
+      UPSTREAM_TIMEOUT_MS: "8000"
+      HEALTH_TIMEOUT_MS: "2500"
+    depends_on:
+      user-service:
+        condition: service_healthy
+      student-service:
+        condition: service_healthy
+      attendance-service:
+        condition: service_healthy
+      course-service:
+        condition: service_healthy
+      fee-service:
+        condition: service_healthy
+      notification-service:
+        condition: service_healthy
+      complaint-service:
+        condition: service_healthy
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health/live').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    networks: [campus360]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+    container_name: campus360-frontend
+    restart: unless-stopped
+    environment:
+      API_GATEWAY_URL: http://api-gateway:8080
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+    depends_on:
+      api-gateway:
+        condition: service_healthy
+    ports: ["3010:3000"]
+    networks: [campus360]

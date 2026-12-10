@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: campus360-config
+  namespace: campus360
+data:
+  CORS_ORIGIN: "http://localhost:3000"
+  SEED_ON_START: "true"
+  UPSTREAM_TIMEOUT_MS: "8000"
+  HEALTH_TIMEOUT_MS: "2500"
+  ATTENDANCE_TIMEOUT_MS: "3000"
+  USER_SERVICE_URL: "http://user-service:4001"
+  STUDENT_SERVICE_URL: "http://student-service:4002"
+  ATTENDANCE_SERVICE_URL: "http://attendance-service:4003"
+  COURSE_SERVICE_URL: "http://course-service:4004"
+  FEE_SERVICE_URL: "http://fee-service:4005"
+  NOTIFICATION_SERVICE_URL: "http://notification-service:4006"
+  COMPLAINT_SERVICE_URL: "http://complaint-service:4007"
+  RABBITMQ_URL: "amqp://campus360:campus360_mq_pass@rabbitmq:5672"
+  RABBITMQ_MANAGEMENT_URL: "http://rabbitmq:15672"
+  RABBITMQ_USER: "campus360"
+  RABBITMQ_PASSWORD: "campus360_mq_pass"
+  API_GATEWAY_URL: "http://api-gateway:8080"

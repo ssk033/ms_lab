@@ -1,0 +1,60 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AttendanceStatus {
+  PRESENT
+  ABSENT
+  LATE
+}
+
+model AttendanceSubject {
+  id         String              @id
+  code       String
+  name       String
+  courseId   String              @map("course_id")
+  courseCode String              @map("course_code")
+  sessions   AttendanceSession[]
+
+  @@map("attendance_subjects")
+}
+
+model AttendanceSession {
+  id          String             @id @default(cuid())
+  subjectId   String             @map("subject_id")
+  subject     AttendanceSubject  @relation(fields: [subjectId], references: [id])
+  courseId    String             @map("course_id")
+  section     String
+  facultyId   String             @map("faculty_id")
+  facultyName String             @map("faculty_name")
+  date        DateTime           @db.Date
+  topic       String?
+  records     AttendanceRecord[]
+  createdAt   DateTime           @default(now()) @map("created_at")
+
+  @@index([courseId, section])
+  @@index([facultyId])
+  @@map("attendance_sessions")
+}
+
+model AttendanceRecord {
+  id          String             @id @default(cuid())
+  sessionId   String             @map("session_id")
+  session     AttendanceSession  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  studentId   String             @map("student_id")
+  studentName String             @map("student_name")
+  usn         String
+  status      AttendanceStatus
+  markedBy    String             @map("marked_by")
+  markedAt    DateTime           @default(now()) @map("marked_at")
+
+  @@unique([sessionId, studentId])
+  @@index([studentId])
+  @@map("attendance_records")
+}

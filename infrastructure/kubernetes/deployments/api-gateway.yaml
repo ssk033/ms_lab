@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-gateway
+  namespace: campus360
+  labels:
+    app: api-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      labels:
+        app: api-gateway
+    spec:
+      containers:
+        - name: api-gateway
+          image: campus360/api-gateway:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: "8080"
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: campus360-secrets, key: JWT_SECRET }
+            - name: INTERNAL_API_KEY
+              valueFrom:
+                secretKeyRef: { name: campus360-secrets, key: INTERNAL_API_KEY }
+            - name: CORS_ORIGIN
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: CORS_ORIGIN }
+            - name: USER_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: USER_SERVICE_URL }
+            - name: STUDENT_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: STUDENT_SERVICE_URL }
+            - name: ATTENDANCE_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: ATTENDANCE_SERVICE_URL }
+            - name: COURSE_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: COURSE_SERVICE_URL }
+            - name: FEE_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: FEE_SERVICE_URL }
+            - name: NOTIFICATION_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: NOTIFICATION_SERVICE_URL }
+            - name: COMPLAINT_SERVICE_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: COMPLAINT_SERVICE_URL }
+            - name: RABBITMQ_MANAGEMENT_URL
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: RABBITMQ_MANAGEMENT_URL }
+            - name: RABBITMQ_USER
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: RABBITMQ_USER }
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: RABBITMQ_PASSWORD }
+            - name: UPSTREAM_TIMEOUT_MS
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: UPSTREAM_TIMEOUT_MS }
+            - name: HEALTH_TIMEOUT_MS
+              valueFrom:
+                configMapKeyRef: { name: campus360-config, key: HEALTH_TIMEOUT_MS }
+          readinessProbe:
+            httpGet: { path: /health/ready, port: 8080 }
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /health/live, port: 8080 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 50m, memory: 64Mi }
+            limits: { cpu: 300m, memory: 256Mi }

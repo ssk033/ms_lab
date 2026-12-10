@@ -1,0 +1,160 @@
+{
+  "academicYear": "2025-26",
+  "password": "Campus@123",
+  "admin": {
+    "id": "ADM001",
+    "email": "admin@campus360.com",
+    "firstName": "Aditi",
+    "lastName": "Menon",
+    "phone": "9800011100",
+    "department": "Administration",
+    "designation": "Registrar"
+  },
+  "departments": [
+    { "id": "CSE", "code": "CSE", "name": "Computer Science and Engineering" },
+    { "id": "ISE", "code": "ISE", "name": "Information Science and Engineering" },
+    { "id": "ECE", "code": "ECE", "name": "Electronics and Communication Engineering" },
+    { "id": "ME", "code": "ME", "name": "Mechanical Engineering" },
+    { "id": "AIML", "code": "AIML", "name": "Artificial Intelligence and Machine Learning" }
+  ],
+  "faculty": [
+    { "id": "FAC001", "email": "faculty@campus360.com", "firstName": "Anita", "lastName": "Sharma", "phone": "9845011101", "department": "CSE", "designation": "Professor", "cabin": "NB-412" },
+    { "id": "FAC002", "email": "rahul.mehta@campus360.com", "firstName": "Rahul", "lastName": "Mehta", "phone": "9845011102", "department": "CSE", "designation": "Associate Professor", "cabin": "NB-408" },
+    { "id": "FAC003", "email": "priya.nair@campus360.com", "firstName": "Priya", "lastName": "Nair", "phone": "9845011103", "department": "CSE", "designation": "Professor", "cabin": "NB-415" },
+    { "id": "FAC004", "email": "vikram.joshi@campus360.com", "firstName": "Vikram", "lastName": "Joshi", "phone": "9845011104", "department": "CSE", "designation": "Assistant Professor", "cabin": "NB-322" },
+    { "id": "FAC005", "email": "sneha.kulkarni@campus360.com", "firstName": "Sneha", "lastName": "Kulkarni", "phone": "9845011105", "department": "AIML", "designation": "Associate Professor", "cabin": "AB-210" },
+    { "id": "FAC006", "email": "arjun.reddy@campus360.com", "firstName": "Arjun", "lastName": "Reddy", "phone": "9845011106", "department": "ISE", "designation": "Assistant Professor", "cabin": "AB-118" }
+  ],
+  "students": [
+    { "id": "STU001", "email": "student@campus360.com", "firstName": "Sanidhya", "lastName": "Singh", "phone": "9876501001", "usn": "1MS22CS001", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 8.74, "admissionYear": 2022, "dateOfBirth": "2004-06-15", "address": "14, 4th Cross, Indiranagar, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU002", "email": "aisha.khan@campus360.com", "firstName": "Aisha", "lastName": "Khan", "phone": "9876501002", "usn": "1MS22CS002", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 8.41, "admissionYear": 2022, "dateOfBirth": "2004-02-11", "address": "22, Koramangala 4th Block, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU003", "email": "rohan.gupta@campus360.com", "firstName": "Rohan", "lastName": "Gupta", "phone": "9876501003", "usn": "1MS22CS003", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 7.92, "admissionYear": 2022, "dateOfBirth": "2003-11-02", "address": "8, Jayanagar 4th T Block, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU004", "email": "meera.iyer@campus360.com", "firstName": "Meera", "lastName": "Iyer", "phone": "9876501004", "usn": "1MS22CS014", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 9.1, "admissionYear": 2022, "dateOfBirth": "2004-08-19", "address": "3, Malleswaram 18th Cross, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU005", "email": "karthik.rao@campus360.com", "firstName": "Karthik", "lastName": "Rao", "phone": "9876501005", "usn": "1MS22CS021", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 7.55, "admissionYear": 2022, "dateOfBirth": "2004-01-27", "address": "41, HSR Layout Sector 2, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU006", "email": "neha.kapoor@campus360.com", "firstName": "Neha", "lastName": "Kapoor", "phone": "9876501006", "usn": "1MS22CS028", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 8.22, "admissionYear": 2022, "dateOfBirth": "2004-04-09", "address": "17, Whitefield Main Road, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU007", "email": "aditya.verma@campus360.com", "firstName": "Aditya", "lastName": "Verma", "phone": "9876501007", "usn": "1MS22CS033", "department": "CSE", "semester": 5, "section": "B", "batch": "2022-26", "cgpa": 6.84, "admissionYear": 2022, "dateOfBirth": "2003-12-14", "address": "9, BTM Layout 2nd Stage, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU008", "email": "sara.dsouza@campus360.com", "firstName": "Sara", "lastName": "D'Souza", "phone": "9876501008", "usn": "1MS22CS040", "department": "CSE", "semester": 5, "section": "B", "batch": "2022-26", "cgpa": 8.05, "admissionYear": 2022, "dateOfBirth": "2004-07-21", "address": "6, Frazer Town, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU009", "email": "ishaan.patel@campus360.com", "firstName": "Ishaan", "lastName": "Patel", "phone": "9876501009", "usn": "1MS22IS008", "department": "ISE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 8.33, "admissionYear": 2022, "dateOfBirth": "2004-03-03", "address": "28, JP Nagar 6th Phase, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU010", "email": "diya.nambiar@campus360.com", "firstName": "Diya", "lastName": "Nambiar", "phone": "9876501010", "usn": "1MS22IS015", "department": "ISE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 9.02, "admissionYear": 2022, "dateOfBirth": "2004-09-30", "address": "12, Basavanagudi, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU011", "email": "varun.shah@campus360.com", "firstName": "Varun", "lastName": "Shah", "phone": "9876501011", "usn": "1MS22EC011", "department": "ECE", "semester": 3, "section": "A", "batch": "2022-26", "cgpa": 7.48, "admissionYear": 2022, "dateOfBirth": "2004-05-18", "address": "55, Electronic City Phase 1, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU012", "email": "ananya.bose@campus360.com", "firstName": "Ananya", "lastName": "Bose", "phone": "9876501012", "usn": "1MS22EC019", "department": "ECE", "semester": 3, "section": "A", "batch": "2022-26", "cgpa": 8.67, "admissionYear": 2022, "dateOfBirth": "2004-10-07", "address": "2, Cooke Town, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU013", "email": "manav.joshi@campus360.com", "firstName": "Manav", "lastName": "Joshi", "phone": "9876501013", "usn": "1MS22ME006", "department": "ME", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 7.15, "admissionYear": 2022, "dateOfBirth": "2003-09-12", "address": "19, Yelahanka New Town, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU014", "email": "tara.krishnan@campus360.com", "firstName": "Tara", "lastName": "Krishnan", "phone": "9876501014", "usn": "1MS22ME014", "department": "ME", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 8.58, "admissionYear": 2022, "dateOfBirth": "2004-01-05", "address": "7, Rajajinagar 1st Block, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU015", "email": "dev.malhotra@campus360.com", "firstName": "Dev", "lastName": "Malhotra", "phone": "9876501015", "usn": "1MS23CS004", "department": "CSE", "semester": 3, "section": "A", "batch": "2023-27", "cgpa": 8.11, "admissionYear": 2023, "dateOfBirth": "2005-06-23", "address": "31, Hebbal Kempapura, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU016", "email": "kiara.menon@campus360.com", "firstName": "Kiara", "lastName": "Menon", "phone": "9876501016", "usn": "1MS23CS011", "department": "CSE", "semester": 3, "section": "A", "batch": "2023-27", "cgpa": 9.2, "admissionYear": 2023, "dateOfBirth": "2005-02-14", "address": "4, Sadashivanagar, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU017", "email": "arnav.singh@campus360.com", "firstName": "Arnav", "lastName": "Singh", "phone": "9876501017", "usn": "1MS23AI003", "department": "AIML", "semester": 3, "section": "A", "batch": "2023-27", "cgpa": 8.44, "admissionYear": 2023, "dateOfBirth": "2005-08-01", "address": "16, Banashankari 3rd Stage, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU018", "email": "myra.chatterjee@campus360.com", "firstName": "Myra", "lastName": "Chatterjee", "phone": "9876501018", "usn": "1MS23AI009", "department": "AIML", "semester": 3, "section": "A", "batch": "2023-27", "cgpa": 7.96, "admissionYear": 2023, "dateOfBirth": "2005-03-29", "address": "11, Ulsoor, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU019", "email": "rehan.qureshi@campus360.com", "firstName": "Rehan", "lastName": "Qureshi", "phone": "9876501019", "usn": "1MS22CS051", "department": "CSE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 6.42, "admissionYear": 2022, "dateOfBirth": "2003-07-08", "address": "26, Shivajinagar, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU020", "email": "lavanya.reddy@campus360.com", "firstName": "Lavanya", "lastName": "Reddy", "phone": "9876501020", "usn": "1MS22IS022", "department": "ISE", "semester": 5, "section": "A", "batch": "2022-26", "cgpa": 8.77, "admissionYear": 2022, "dateOfBirth": "2004-12-02", "address": "5, RT Nagar, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU021", "email": "nikhil.bansal@campus360.com", "firstName": "Nikhil", "lastName": "Bansal", "phone": "9876501021", "usn": "1MS22EC027", "department": "ECE", "semester": 5, "section": "B", "batch": "2022-26", "cgpa": 7.73, "admissionYear": 2022, "dateOfBirth": "2004-04-16", "address": "18, Marathahalli, Bengaluru", "status": "ACTIVE" },
+    { "id": "STU022", "email": "pooja.hegde@campus360.com", "firstName": "Pooja", "lastName": "Hegde", "phone": "9876501022", "usn": "1MS24CS006", "department": "CSE", "semester": 1, "section": "A", "batch": "2024-28", "cgpa": 0, "admissionYear": 2024, "dateOfBirth": "2006-09-09", "address": "1, New BEL Road, Bengaluru", "status": "ACTIVE" }
+  ],
+  "courses": [
+    { "id": "CRS501", "code": "CS501", "name": "Database Management Systems", "credits": 4, "semester": 5, "department": "CSE", "description": "Relational design, SQL, transactions, and query processing.", "subjectId": "SUB501", "facultyId": "FAC001" },
+    { "id": "CRS502", "code": "CS502", "name": "Computer Networks", "credits": 4, "semester": 5, "department": "CSE", "description": "Layered network architecture, routing, and transport protocols.", "subjectId": "SUB502", "facultyId": "FAC002" },
+    { "id": "CRS503", "code": "CS503", "name": "Software Engineering", "credits": 3, "semester": 5, "department": "CSE", "description": "Requirements, design, testing, and delivery of software systems.", "subjectId": "SUB503", "facultyId": "FAC004" },
+    { "id": "CRS504", "code": "CS504", "name": "Machine Learning", "credits": 4, "semester": 5, "department": "AIML", "description": "Supervised learning, model evaluation, and practical ML workflows.", "subjectId": "SUB504", "facultyId": "FAC005" },
+    { "id": "CRS505", "code": "CS505", "name": "Web Technologies", "credits": 3, "semester": 5, "department": "ISE", "description": "Modern web application architecture, APIs, and client interfaces.", "subjectId": "SUB505", "facultyId": "FAC006" },
+    { "id": "CRS506", "code": "CS506", "name": "Operating Systems", "credits": 4, "semester": 5, "department": "CSE", "description": "Processes, memory, file systems, and concurrency.", "subjectId": "SUB506", "facultyId": "FAC003" },
+    { "id": "CRS601", "code": "CS601", "name": "Cloud Computing", "credits": 3, "semester": 5, "department": "CSE", "description": "Virtualization, cloud service models, and container platforms.", "subjectId": "SUB601", "facultyId": "FAC001" },
+    { "id": "CRS401", "code": "CS401", "name": "Data Structures", "credits": 4, "semester": 3, "department": "CSE", "description": "Linear and non-linear structures with complexity analysis.", "subjectId": "SUB401", "facultyId": "FAC002" },
+    { "id": "CRS301", "code": "EC301", "name": "Digital Logic Design", "credits": 3, "semester": 3, "department": "ECE", "description": "Combinational and sequential digital circuits.", "subjectId": "SUB301", "facultyId": "FAC004" },
+    { "id": "CRSAI", "code": "AI301", "name": "Introduction to Artificial Intelligence", "credits": 4, "semester": 3, "department": "AIML", "description": "Search, knowledge representation, and introductory AI systems.", "subjectId": "SUBAI", "facultyId": "FAC005" },
+    { "id": "CRS101", "code": "MA101", "name": "Engineering Mathematics I", "credits": 4, "semester": 1, "department": "CSE", "description": "Calculus, linear algebra, and differential equations for engineers.", "subjectId": "SUB101", "facultyId": "FAC002" }
+  ],
+  "enrollmentRules": [
+    { "studentIds": ["STU001", "STU002", "STU003", "STU004", "STU005", "STU006", "STU019"], "courseIds": ["CRS501", "CRS502", "CRS503", "CRS504", "CRS505", "CRS506"] },
+    { "studentIds": ["STU007", "STU008"], "courseIds": ["CRS501", "CRS502", "CRS503", "CRS504", "CRS505", "CRS506"] },
+    { "studentIds": ["STU009", "STU010", "STU020"], "courseIds": ["CRS502", "CRS505", "CRS506", "CRS601"] },
+    { "studentIds": ["STU011", "STU012"], "courseIds": ["CRS301", "CRS401"] },
+    { "studentIds": ["STU013", "STU014"], "courseIds": ["CRS503", "CRS506"] },
+    { "studentIds": ["STU015", "STU016"], "courseIds": ["CRS401", "CRS301"] },
+    { "studentIds": ["STU017", "STU018"], "courseIds": ["CRSAI", "CRS401"] },
+    { "studentIds": ["STU021"], "courseIds": ["CRS502", "CRS506", "CRS601"] },
+    { "studentIds": ["STU022"], "courseIds": ["CRS101"] }
+  ],
+  "timetable": [
+    { "id": "TT001", "courseId": "CRS501", "dayOfWeek": "Monday", "startTime": "08:30", "endTime": "09:30", "room": "NB-301", "section": "A" },
+    { "id": "TT002", "courseId": "CRS502", "dayOfWeek": "Monday", "startTime": "09:45", "endTime": "10:45", "room": "NB-214", "section": "A" },
+    { "id": "TT003", "courseId": "CRS506", "dayOfWeek": "Monday", "startTime": "11:00", "endTime": "12:00", "room": "NB-118", "section": "A" },
+    { "id": "TT004", "courseId": "CRS503", "dayOfWeek": "Tuesday", "startTime": "08:30", "endTime": "09:30", "room": "NB-305", "section": "A" },
+    { "id": "TT005", "courseId": "CRS504", "dayOfWeek": "Tuesday", "startTime": "09:45", "endTime": "10:45", "room": "NB-220", "section": "A" },
+    { "id": "TT006", "courseId": "CRS505", "dayOfWeek": "Tuesday", "startTime": "14:00", "endTime": "15:30", "room": "Lab-2", "section": "A" },
+    { "id": "TT007", "courseId": "CRS501", "dayOfWeek": "Wednesday", "startTime": "08:30", "endTime": "09:30", "room": "NB-301", "section": "A" },
+    { "id": "TT008", "courseId": "CRS502", "dayOfWeek": "Wednesday", "startTime": "11:00", "endTime": "12:00", "room": "NB-214", "section": "A" },
+    { "id": "TT009", "courseId": "CRS504", "dayOfWeek": "Wednesday", "startTime": "14:00", "endTime": "15:30", "room": "NB-220", "section": "A" },
+    { "id": "TT010", "courseId": "CRS506", "dayOfWeek": "Thursday", "startTime": "08:30", "endTime": "09:30", "room": "NB-118", "section": "A" },
+    { "id": "TT011", "courseId": "CRS503", "dayOfWeek": "Thursday", "startTime": "09:45", "endTime": "10:45", "room": "NB-305", "section": "A" },
+    { "id": "TT012", "courseId": "CRS505", "dayOfWeek": "Thursday", "startTime": "11:00", "endTime": "12:30", "room": "Lab-2", "section": "A" },
+    { "id": "TT013", "courseId": "CRS501", "dayOfWeek": "Thursday", "startTime": "14:00", "endTime": "15:00", "room": "NB-301", "section": "A" },
+    { "id": "TT014", "courseId": "CRS502", "dayOfWeek": "Friday", "startTime": "08:30", "endTime": "09:30", "room": "NB-214", "section": "A" },
+    { "id": "TT015", "courseId": "CRS504", "dayOfWeek": "Friday", "startTime": "09:45", "endTime": "10:45", "room": "NB-220", "section": "A" },
+    { "id": "TT016", "courseId": "CRS506", "dayOfWeek": "Friday", "startTime": "11:00", "endTime": "12:00", "room": "NB-118", "section": "A" },
+    { "id": "TT017", "courseId": "CRS601", "dayOfWeek": "Friday", "startTime": "15:10", "endTime": "16:10", "room": "NB-330", "section": "A" },
+    { "id": "TT018", "courseId": "CRS505", "dayOfWeek": "Saturday", "startTime": "09:00", "endTime": "10:30", "room": "Lab-2", "section": "A" },
+    { "id": "TT019", "courseId": "CRS503", "dayOfWeek": "Saturday", "startTime": "11:00", "endTime": "12:00", "room": "NB-305", "section": "A" },
+    { "id": "TT020", "courseId": "CRS401", "dayOfWeek": "Monday", "startTime": "08:30", "endTime": "09:30", "room": "AB-101", "section": "A" },
+    { "id": "TT021", "courseId": "CRS301", "dayOfWeek": "Monday", "startTime": "10:00", "endTime": "11:00", "room": "AB-104", "section": "A" },
+    { "id": "TT022", "courseId": "CRS401", "dayOfWeek": "Wednesday", "startTime": "08:30", "endTime": "09:30", "room": "AB-101", "section": "A" },
+    { "id": "TT023", "courseId": "CRSAI", "dayOfWeek": "Tuesday", "startTime": "11:00", "endTime": "12:30", "room": "AB-210", "section": "A" },
+    { "id": "TT024", "courseId": "CRSAI", "dayOfWeek": "Thursday", "startTime": "08:30", "endTime": "09:30", "room": "AB-210", "section": "A" },
+    { "id": "TT025", "courseId": "CRS101", "dayOfWeek": "Monday", "startTime": "09:00", "endTime": "10:00", "room": "MB-012", "section": "A" },
+    { "id": "TT026", "courseId": "CRS101", "dayOfWeek": "Thursday", "startTime": "09:00", "endTime": "10:00", "room": "MB-012", "section": "A" },
+    { "id": "TT027", "courseId": "CRS502", "dayOfWeek": "Tuesday", "startTime": "14:00", "endTime": "15:00", "room": "NB-216", "section": "B" },
+    { "id": "TT028", "courseId": "CRS506", "dayOfWeek": "Wednesday", "startTime": "14:00", "endTime": "15:00", "room": "NB-120", "section": "B" },
+    { "id": "TT029", "courseId": "CRS601", "dayOfWeek": "Friday", "startTime": "11:15", "endTime": "12:15", "room": "NB-332", "section": "B" }
+  ],
+  "feeStructures": [
+    { "id": "FEE-CSE-5", "name": "CSE Semester 5", "department": "CSE", "semester": 5, "tuition": 60000, "libraryFee": 3000, "labFee": 7000, "examFee": 3000, "otherFee": 2000, "totalAmount": 75000 },
+    { "id": "FEE-CSE-3", "name": "CSE Semester 3", "department": "CSE", "semester": 3, "tuition": 54000, "libraryFee": 3000, "labFee": 6000, "examFee": 3000, "otherFee": 2000, "totalAmount": 68000 },
+    { "id": "FEE-CSE-1", "name": "CSE Semester 1", "department": "CSE", "semester": 1, "tuition": 58000, "libraryFee": 3000, "labFee": 6000, "examFee": 3000, "otherFee": 2000, "totalAmount": 72000 },
+    { "id": "FEE-ISE-5", "name": "ISE Semester 5", "department": "ISE", "semester": 5, "tuition": 59000, "libraryFee": 3000, "labFee": 7000, "examFee": 3000, "otherFee": 2000, "totalAmount": 74000 },
+    { "id": "FEE-ECE-3", "name": "ECE Semester 3", "department": "ECE", "semester": 3, "tuition": 56000, "libraryFee": 3000, "labFee": 6000, "examFee": 3000, "otherFee": 2000, "totalAmount": 70000 },
+    { "id": "FEE-ECE-5", "name": "ECE Semester 5", "department": "ECE", "semester": 5, "tuition": 58000, "libraryFee": 3000, "labFee": 7000, "examFee": 3000, "otherFee": 2000, "totalAmount": 73000 },
+    { "id": "FEE-ME-5", "name": "ME Semester 5", "department": "ME", "semester": 5, "tuition": 55000, "libraryFee": 2500, "labFee": 6500, "examFee": 3000, "otherFee": 2000, "totalAmount": 69000 },
+    { "id": "FEE-AIML-3", "name": "AIML Semester 3", "department": "AIML", "semester": 3, "tuition": 61000, "libraryFee": 3000, "labFee": 7000, "examFee": 3000, "otherFee": 2000, "totalAmount": 76000 }
+  ],
+  "feeOverrides": {
+    "STU001": { "paidAmount": 70000, "payments": [
+      { "id": "PAY001", "amount": 40000, "method": "UPI", "status": "SUCCESS", "paidAt": "2026-08-12T05:10:00.000Z", "receiptNumber": "RCP-2026-00001", "transactionRef": "UPI88421001" },
+      { "id": "PAY002", "amount": 30000, "method": "NET_BANKING", "status": "SUCCESS", "paidAt": "2026-10-03T06:15:00.000Z", "receiptNumber": "RCP-2026-00002", "transactionRef": "NBK55219002" },
+      { "id": "PAY003", "amount": 5000, "method": "CARD", "status": "FAILED", "paidAt": "2026-11-20T08:40:00.000Z", "receiptNumber": "RCP-2026-00003", "transactionRef": "CRD10039003" }
+    ] }
+  },
+  "attendanceOverrides": {
+    "STU001": {
+      "CRS501": { "present": 18, "absent": 1, "late": 1 },
+      "CRS502": { "present": 17, "absent": 2, "late": 1 },
+      "CRS503": { "present": 14, "absent": 1, "late": 1 },
+      "CRS504": { "present": 11, "absent": 4, "late": 1 },
+      "CRS505": { "present": 13, "absent": 1, "late": 0 },
+      "CRS506": { "present": 14, "absent": 0, "late": 0 }
+    }
+  },
+  "complaints": [
+    { "id": "CMP001", "studentId": "STU001", "category": "Infrastructure", "subject": "Unstable Wi-Fi in Library Block C", "description": "The reading room on the second floor drops connection every few minutes after 4 PM. It is disrupting assignment submissions and online journals.", "status": "UNDER_REVIEW", "priority": "HIGH", "assignedTo": "ADM001", "assigneeName": "Aditi Menon", "createdAt": "2026-12-06T09:00:00.000Z" },
+    { "id": "CMP002", "studentId": "STU003", "category": "Academic", "subject": "Request for DBMS internal retest", "description": "I was on medical leave during the internal assessment on 28 November. I have attached the medical certificate at the department office and request a retest.", "status": "SUBMITTED", "priority": "MEDIUM", "assignedTo": null, "assigneeName": null, "createdAt": "2026-12-04T06:20:00.000Z" },
+    { "id": "CMP003", "studentId": "STU007", "category": "Hostel", "subject": "Water supply interruption in Hostel B", "description": "The second and third floors of Hostel B have had no water supply before 8 AM for the past week.", "status": "RESOLVED", "priority": "HIGH", "assignedTo": "ADM001", "assigneeName": "Aditi Menon", "createdAt": "2026-11-18T04:00:00.000Z" },
+    { "id": "CMP004", "studentId": "STU011", "category": "Fees", "subject": "Exam fee receipt not visible", "description": "The November exam fee payment succeeded on my UPI app, but the receipt is missing from the fees page.", "status": "UNDER_REVIEW", "priority": "MEDIUM", "assignedTo": "ADM001", "assigneeName": "Aditi Menon", "createdAt": "2026-12-02T11:10:00.000Z" },
+    { "id": "CMP005", "studentId": "STU015", "category": "Examination", "subject": "Hall ticket name mismatch", "description": "My hall ticket shows the middle name incorrectly. The spelling on the admission register is correct.", "status": "SUBMITTED", "priority": "LOW", "assignedTo": null, "assigneeName": null, "createdAt": "2026-12-08T07:45:00.000Z" },
+    { "id": "CMP006", "studentId": "STU001", "category": "Academic", "subject": "Lab slot clash for Web Technologies", "description": "The Tuesday lab overlapped with a department seminar. Requesting the recorded session link and attendance consideration.", "status": "RESOLVED", "priority": "MEDIUM", "assignedTo": "FAC006", "assigneeName": "Prof. Arjun Reddy", "createdAt": "2026-10-14T05:30:00.000Z" },
+    { "id": "CMP007", "studentId": "STU019", "category": "Academic", "subject": "Attendance shortage counselling", "description": "I would like a counselling slot to plan how to recover attendance before the semester cutoff.", "status": "UNDER_REVIEW", "priority": "HIGH", "assignedTo": "FAC001", "assigneeName": "Dr. Anita Sharma", "createdAt": "2026-12-07T08:15:00.000Z" }
+  ],
+  "complaintComments": [
+    { "id": "CMT001", "complaintId": "CMP001", "authorId": "ADM001", "authorName": "Aditi Menon", "authorRole": "ADMIN", "message": "Network team has been asked to inspect the Block C access points on Monday.", "createdAt": "2026-12-07T04:30:00.000Z" },
+    { "id": "CMT002", "complaintId": "CMP006", "authorId": "FAC006", "authorName": "Prof. Arjun Reddy", "authorRole": "FACULTY", "message": "Recorded session has been shared and attendance for that lab has been marked present.", "createdAt": "2026-10-16T06:00:00.000Z" },
+    { "id": "CMT003", "complaintId": "CMP003", "authorId": "ADM001", "authorName": "Aditi Menon", "authorRole": "ADMIN", "message": "Hostel maintenance replaced the pump. Supply was restored on 21 November.", "createdAt": "2026-11-21T03:20:00.000Z" }
+  ],
+  "announcements": [
+    { "id": "ANN001", "title": "Mid-semester examinations", "message": "Mid-semester examinations begin on 6 January 2027. Detailed seating will be published by the examination section.", "audience": "ALL", "eventDate": "2027-01-06T03:30:00.000Z", "createdBy": "ADM001", "createdAt": "2026-12-01T04:00:00.000Z" },
+    { "id": "ANN002", "title": "Innova 2026 tech fest", "message": "Innova 2026 opens on 18 December at the main auditorium. Department stalls and project demos start at 10:00.", "audience": "ALL", "eventDate": "2026-12-18T04:30:00.000Z", "createdBy": "ADM001", "createdAt": "2026-12-03T06:00:00.000Z" },
+    { "id": "ANN003", "title": "Semester fee deadline", "message": "Pending semester fees must be cleared by 20 December 2026 to avoid a late fee.", "audience": "STUDENT", "eventDate": "2026-12-20T12:30:00.000Z", "createdBy": "ADM001", "createdAt": "2026-12-05T05:00:00.000Z" }
+  ],
+  "notifications": [
+    { "id": "NTF001", "eventId": "seed-attendance-stu001-ml", "recipientId": "STU001", "title": "Low attendance alert", "message": "Machine Learning attendance is 68.8%, below the 75% eligibility line.", "type": "ATTENDANCE", "isRead": false, "createdAt": "2026-12-08T04:30:00.000Z" },
+    { "id": "NTF002", "eventId": "seed-payment-stu001-pay002", "recipientId": "STU001", "title": "Payment received", "message": "Payment of ₹30,000 was received. Receipt RCP-2026-00002 is available.", "type": "PAYMENT", "isRead": true, "createdAt": "2026-10-03T06:15:00.000Z" },
+    { "id": "NTF003", "eventId": "seed-complaint-stu001", "recipientId": "STU001", "title": "Complaint under review", "message": "Your library Wi-Fi complaint is under review with the registrar's office.", "type": "COMPLAINT", "isRead": false, "createdAt": "2026-12-06T09:10:00.000Z" },
+    { "id": "NTF004", "eventId": "seed-faculty-today", "recipientId": "FAC001", "title": "Today's class", "message": "Database Management Systems tutorial is scheduled today at 14:00 in NB-301.", "type": "ANNOUNCEMENT", "isRead": false, "createdAt": "2026-12-10T02:00:00.000Z" },
+    { "id": "NTF005", "eventId": "seed-admin-digest", "recipientId": "ADM001", "title": "Campus digest", "message": "3 complaints are waiting for review and fee collection is open for the December deadline.", "type": "SYSTEM", "isRead": false, "createdAt": "2026-12-09T04:00:00.000Z" }
+  ]
+}

@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: attendance-service
+  namespace: campus360
+  labels:
+    app: attendance-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: attendance-service
+  template:
+    metadata:
+      labels:
+        app: attendance-service
+    spec:
+      containers:
+        - name: attendance-service
+          image: campus360/attendance-service:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 4003
+          env:
+            - name: PORT
+              value: "4003"
+            - name: SERVICE_NAME
+              value: attendance-service
+            - name: DATABASE_URL
+              value: postgresql://campus360:campus360_db_pass@attendance-db:5432/attendance_db
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: campus360-secrets
+                  key: JWT_SECRET
+            - name: INTERNAL_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: campus360-secrets
+                  key: INTERNAL_API_KEY
+            - name: SEED_ON_START
+              valueFrom:
+                configMapKeyRef:
+                  name: campus360-config
+                  key: SEED_ON_START
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 4003
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 4003
+            initialDelaySeconds: 30
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 400m
+              memory: 384Mi

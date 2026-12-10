@@ -1,0 +1,27 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: campus360
+resources:
+  - namespace.yaml
+  - secrets/secrets.yaml
+  - configmaps/configmap.yaml
+  - databases/postgres.yaml
+  - rabbitmq/rabbitmq.yaml
+  - deployments/user-service.yaml
+  - services/user-service.yaml
+  - deployments/student-service.yaml
+  - services/student-service.yaml
+  - deployments/attendance-service.yaml
+  - services/attendance-service.yaml
+  - deployments/course-service.yaml
+  - services/course-service.yaml
+  - deployments/fee-service.yaml
+  - services/fee-service.yaml
+  - deployments/notification-service.yaml
+  - services/notification-service.yaml
+  - deployments/complaint-service.yaml
+  - services/complaint-service.yaml
+  - deployments/api-gateway.yaml
+  - services/api-gateway.yaml
+  - deployments/frontend.yaml
+  - services/frontend.yaml

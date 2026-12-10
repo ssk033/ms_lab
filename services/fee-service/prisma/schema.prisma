@@ -1,0 +1,84 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+model FeeStructure {
+  id           String       @id
+  name         String
+  department   String
+  semester     Int
+  academicYear String       @map("academic_year")
+  tuition      Int
+  libraryFee   Int          @map("library_fee")
+  labFee       Int          @map("lab_fee")
+  examFee      Int          @map("exam_fee")
+  otherFee     Int          @map("other_fee")
+  totalAmount  Int          @map("total_amount")
+  studentFees  StudentFee[]
+
+  @@map("fee_structures")
+}
+
+model StudentFee {
+  id             String       @id @default(cuid())
+  studentId      String       @map("student_id")
+  studentName    String       @map("student_name")
+  usn            String
+  feeStructureId String       @map("fee_structure_id")
+  feeStructure   FeeStructure @relation(fields: [feeStructureId], references: [id])
+  academicYear   String       @map("academic_year")
+  semester       Int
+  totalAmount    Int          @map("total_amount")
+  paidAmount     Int          @map("paid_amount")
+  pendingAmount  Int          @map("pending_amount")
+  status         String
+  payments       Payment[]
+
+  @@unique([studentId, academicYear, semester])
+  @@index([studentId])
+  @@map("student_fees")
+}
+
+model Payment {
+  id             String        @id
+  studentId      String        @map("student_id")
+  studentFeeId   String        @map("student_fee_id")
+  studentFee     StudentFee    @relation(fields: [studentFeeId], references: [id])
+  amount         Int
+  method         String
+  status         PaymentStatus
+  transactionRef String        @map("transaction_ref")
+  receiptNumber  String        @unique @map("receipt_number")
+  paidAt         DateTime?     @map("paid_at")
+  createdAt      DateTime      @default(now()) @map("created_at")
+
+  @@index([studentId])
+  @@index([status])
+  @@map("payments")
+}
+
+model OutboxEvent {
+  id          String    @id
+  eventType   String    @map("event_type")
+  payload     Json
+  published   Boolean   @default(false)
+  attempts    Int       @default(0)
+  lastError   String?   @map("last_error")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  publishedAt DateTime? @map("published_at")
+
+  @@index([published])
+  @@map("outbox_events")
+}

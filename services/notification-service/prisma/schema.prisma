@@ -1,0 +1,36 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  eventId     String?  @unique @map("event_id")
+  recipientId String   @map("recipient_id")
+  title       String
+  message     String
+  type        String
+  isRead      Boolean  @default(false) @map("is_read")
+  metadata    Json?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@index([recipientId, isRead])
+  @@map("notifications")
+}
+
+model Announcement {
+  id        String    @id
+  title     String
+  message   String
+  audience  String
+  eventDate DateTime? @map("event_date")
+  createdBy String    @map("created_by")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("announcements")
+}

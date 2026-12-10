@@ -1,0 +1,51 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ComplaintStatus {
+  SUBMITTED
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+model Complaint {
+  id           String            @id
+  studentId    String            @map("student_id")
+  studentName  String            @map("student_name")
+  usn          String
+  category     String
+  subject      String
+  description  String
+  status       ComplaintStatus   @default(SUBMITTED)
+  priority     String            @default("MEDIUM")
+  assignedTo   String?           @map("assigned_to")
+  assigneeName String?           @map("assignee_name")
+  comments     ComplaintComment[]
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  @@index([studentId])
+  @@index([status])
+  @@map("complaints")
+}
+
+model ComplaintComment {
+  id          String    @id
+  complaintId String    @map("complaint_id")
+  complaint   Complaint @relation(fields: [complaintId], references: [id], onDelete: Cascade)
+  authorId    String    @map("author_id")
+  authorName  String    @map("author_name")
+  authorRole  String    @map("author_role")
+  message     String
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@index([complaintId])
+  @@map("complaint_comments")
+}
